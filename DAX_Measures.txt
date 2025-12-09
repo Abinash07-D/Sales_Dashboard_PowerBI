@@ -1,0 +1,5 @@
+DAX MEASURES:
+Total Sales = SUM(Sales[TotalSales])
+Total Quantity = SUM(Sales[Quantity])
+Average Selling Price = AVERAGE(Sales[UnitPrice])
+Sales YOY = CALCULATE([Total Sales], DATEADD(Sales[OrderDate], -1, YEAR))

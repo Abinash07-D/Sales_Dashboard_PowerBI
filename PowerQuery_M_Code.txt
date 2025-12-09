@@ -1,0 +1,10 @@
+M CODE:
+let
+    Source = Excel.Workbook(File.Contents("SalesData.xlsx"), null, true),
+    Sales_Table = Source{[Name="Sales"]}[Data],
+    #"Promoted Headers" = Table.PromoteHeaders(Sales_Table, [PromoteAllScalars=true]),
+    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",
+        {{"OrderDate", type date},{"Region", type text},{"Category", type text},{"Quantity", Int64.Type},{"UnitPrice", type number}}),
+    #"Added Total Sales" = Table.AddColumn(#"Changed Type", "TotalSales", each [Quantity] * [UnitPrice], type number)
+in
+    #"Added Total Sales"
